@@ -1,0 +1,11 @@
+[[redirects]]
+  from = "/*"
+  to = "/.next/server/pages/index.html"
+  status = 200
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "20"
