@@ -10,7 +10,6 @@ import {
   BarChart3,
   LogOut,
   Settings,
-  User
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -20,7 +19,7 @@ export function Navbar() {
 
   const getDashboardLink = () => {
     if (role === "ADMIN") return "/dashboard/admin";
-    if (role === "PERAWAT") return "/dashboard/perawat";
+    if (role === "STAF_UNIT") return "/dashboard/staf";
     if (role === "TEKNISI") return "/dashboard/teknisi";
     return "/";
   };
@@ -30,14 +29,14 @@ export function Navbar() {
       <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
         <div className="flex items-center gap-8">
           <Link href={getDashboardLink()} className="font-bold text-xl text-sky-600 tracking-tight">
-            SIPEKAL<span className="text-slate-800">.</span>
+            SIPEKAL-ALL<span className="text-slate-800">.</span>
           </Link>
 
           <div className="hidden md:flex items-center gap-1">
             <NavLink href={getDashboardLink()} icon={<LayoutDashboard className="w-4 h-4" />} label="Dashboard" />
             <NavLink href="/tickets" icon={<FileText className="w-4 h-4" />} label="Riwayat" />
 
-            {role === "PERAWAT" && (
+            {role === "STAF_UNIT" && (
               <NavLink href="/tickets/new" icon={<PlusCircle className="w-4 h-4" />} label="Buat Laporan" />
             )}
 
@@ -60,7 +59,7 @@ export function Navbar() {
           <div className="flex items-center gap-3">
             <div className="text-right hidden sm:block">
               <p className="text-xs font-bold text-slate-900 leading-none">{(session?.user as any)?.name || "Guest"}</p>
-              <p className="text-[10px] text-slate-500 uppercase mt-1">{role || "User"}</p>
+              <p className="text-[10px] text-slate-500 uppercase mt-1">{role?.replace("_", " ") || "User"}</p>
             </div>
             <Button
               variant="ghost"

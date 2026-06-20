@@ -9,7 +9,7 @@ export default withAuth(
     if (path.startsWith("/dashboard/admin") && token?.role !== "ADMIN") {
       return NextResponse.redirect(new URL("/login", req.url));
     }
-    if (path.startsWith("/dashboard/perawat") && token?.role !== "PERAWAT") {
+    if (path.startsWith("/dashboard/staf") && token?.role !== "STAF_UNIT") {
       return NextResponse.redirect(new URL("/login", req.url));
     }
     if (path.startsWith("/dashboard/teknisi") && token?.role !== "TEKNISI") {
